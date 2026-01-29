@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            /* Applying the background to the body only */
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .main {
+            background-color: rgba(255, 255, 255, 0.9); /* Semi-transparent white */
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            width: 350px;
+        }
+
+        h2 { color: #333; margin-bottom: 20px; }
+        
+        input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 20px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #42a873; /* Using your green color from the navbar */
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        button:hover { background-color: #358a5e; }
+
+        #message {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main">
+        <h2>Guess the Number!</h2>
+        <p>Pick a number between 1 and 10</p>
+        <br>
+        <input type="number" id="userGuess" min="1" max="10" placeholder="Enter your guess">
+        <button onclick="checkGuess()">Check Guess</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        // Generate a random integer between 1 and 10
+        const randomNumber = Math.floor(Math.random() * 10) + 1;
+        console.log("Secret number (for testing):", randomNumber);
+
+        function checkGuess() {
+            const userGuess = Number(document.getElementById("userGuess").value);
+            const messageDiv = document.getElementById("message");
+
+            if (!userGuess || userGuess < 1 || userGuess > 10) {
+                messageDiv.textContent = "Please enter a number between 1 and 10!";
+                messageDiv.style.color = "orange";
+                return;
+            }
+
+            if (userGuess === randomNumber) {
+                messageDiv.textContent = "Good Work!";
+                messageDiv.style.color = "green";
+            } else {
+                messageDiv.textContent = "Not matched";
+                messageDiv.style.color = "red";
+            }
+        }
+    </script>
+
+</body>
+</html>
